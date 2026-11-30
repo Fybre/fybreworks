@@ -18,6 +18,7 @@ interface Repo {
 export default function ProjectsPage() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
+  const [searchQuery, setSearchQuery] = useState("");
   const [repos, setRepos] = useState<Repo[]>([]);
   const [reposExpanded, setReposExpanded] = useState(false);
   const [scrollTarget, setScrollTarget] = useState<{ slug: string } | null>(null);
@@ -36,7 +37,10 @@ export default function ProjectsPage() {
       const project = projects.find((item) => item.slug === fragment)
         ?? projects.find((item) => item.name.toLowerCase() === fragment.toLowerCase());
       setScrollTarget(project ? { slug: project.slug } : null);
-      if (project) setSelectedTags([]);
+      if (project) {
+        setSelectedTags([]);
+        setSearchQuery("");
+      }
     };
     followFragment();
     window.addEventListener("hashchange", followFragment);
@@ -88,18 +92,23 @@ export default function ProjectsPage() {
     return Array.from(tagSet).sort();
   }, [projects]);
 
-  // Filter projects based on selected tags
+  // Search names and tags only, then apply the selected tag buttons.
   const filteredProjects = useMemo(() => {
-    if (selectedTags.length === 0) return projects;
-    return projects.filter((project) =>
-      project.tags?.some((tag) => selectedTags.includes(tag)),
-    );
-  }, [selectedTags, projects]);
+    const query = searchQuery.trim().toLowerCase();
+    return projects.filter((project) => {
+      const matchesSearch = !query
+        || project.name.toLowerCase().includes(query)
+        || project.tags?.some((tag) => tag.toLowerCase().includes(query));
+      const matchesTags = selectedTags.length === 0
+        || project.tags?.some((tag) => selectedTags.includes(tag));
+      return matchesSearch && matchesTags;
+    });
+  }, [searchQuery, selectedTags, projects]);
 
   const handleTagClick = (tag: string | null) => {
     setScrollTarget(null);
     if (tag === null) {
-      // "All" button clicked - clear all filters
+      // "All" clears the tag selection; the search stays in effect.
       setSelectedTags([]);
     } else {
       // Regular tag clicked
@@ -139,6 +148,23 @@ export default function ProjectsPage() {
       <p className="text-slate-300 animate-fade-in-up stagger-1">
         A small selection of software I've built or worked on.
       </p>
+
+      <div>
+        <label htmlFor="project-search" className="mb-2 block text-sm text-slate-300">
+          Search projects
+        </label>
+        <input
+          id="project-search"
+          type="search"
+          value={searchQuery}
+          onChange={(event) => {
+            setScrollTarget(null);
+            setSearchQuery(event.target.value);
+          }}
+          placeholder="Search by app name or tag"
+          className="w-full rounded-lg border border-slate-700 bg-slate-900/40 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-400"
+        />
+      </div>
 
       {/* Tag Filter */}
       <div className="animate-fade-in-up stagger-2">
@@ -192,6 +218,7 @@ export default function ProjectsPage() {
                     onClick={(event) => {
                       if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
                       setSelectedTags([]);
+                      setSearchQuery("");
                       setScrollTarget({ slug: project.slug });
                     }}
                   >
@@ -240,13 +267,16 @@ export default function ProjectsPage() {
           </article>
         ))}
 
-        {filteredProjects.length === 0 && selectedTags.length > 0 && (
+        {filteredProjects.length === 0 && (selectedTags.length > 0 || searchQuery.trim().length > 0) && (
           <div className="rounded-lg border border-slate-800 bg-slate-900/40 p-8 text-center">
             <p className="text-slate-400">
-              No projects found with the selected tags.
+              No projects match your search and selected tags.
             </p>
             <button
-              onClick={() => handleTagClick(null)}
+              onClick={() => {
+                handleTagClick(null);
+                setSearchQuery("");
+              }}
               className="mt-2 text-sm text-slate-300 underline underline-offset-2 hover:text-white"
             >
               Show all projects
