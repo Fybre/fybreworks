@@ -21,6 +21,42 @@ export type Project = {
 // Repository-managed entries are included alongside the admin-managed list.
 export const repositoryProjects: Project[] = [
   {
+    slug: "ftp-uploader",
+    name: "FTP Uploader",
+    icon: "https://raw.githubusercontent.com/Fybre/ftp-uploader/main/src/FtpUploader/Assets/app-icon.png",
+    links: [
+      { name: "GitHub", url: "https://github.com/Fybre/ftp-uploader" },
+      { name: "Windows x64", url: "https://github.com/Fybre/ftp-uploader/releases/download/v1.0.2/ftp-uploader-Setup-1.0.2-win-x64.exe" },
+      { name: "Windows ARM64", url: "https://github.com/Fybre/ftp-uploader/releases/download/v1.0.2/ftp-uploader-Setup-1.0.2-win-arm64.exe" },
+      { name: "Latest release", url: "https://github.com/Fybre/ftp-uploader/releases/latest" },
+    ],
+    description:
+      "A Windows application for automatically uploading and downloading files over FTP, FTPS and SFTP. Monitor multiple local folders or network shares using file system events and polling, with separate connection and transfer settings for each profile. Includes filename filters, subfolder handling, duplicate detection, retries, archive or delete options, remote folder browsing and creation, transfer history and activity logs. Run as a standalone application or install as a Windows service, with a graphical configuration tool and built-in user guide. Self-contained installers are available for Windows x64 and ARM64.",
+    tags: ["windows", "desktop", "csharp", "dotnet", "ftp", "ftps", "sftp", "automation"],
+    images: [
+      {
+        src: "https://raw.githubusercontent.com/Fybre/ftp-uploader/main/docs/screenshots/profiles.jpg",
+        alt: "FTP Uploader location profiles and transfer settings",
+      },
+      {
+        src: "https://raw.githubusercontent.com/Fybre/ftp-uploader/main/docs/screenshots/connections.jpg",
+        alt: "FTP Uploader server connection configuration",
+      },
+      {
+        src: "https://raw.githubusercontent.com/Fybre/ftp-uploader/main/docs/screenshots/transfer-history.jpg",
+        alt: "FTP Uploader transfer history",
+      },
+      {
+        src: "https://raw.githubusercontent.com/Fybre/ftp-uploader/main/docs/screenshots/activity-log.jpg",
+        alt: "FTP Uploader structured activity log",
+      },
+      {
+        src: "https://raw.githubusercontent.com/Fybre/ftp-uploader/main/docs/screenshots/user-guide.jpg",
+        alt: "FTP Uploader built-in user guide",
+      },
+    ],
+  },
+  {
     slug: "therefore-launcher",
     name: "Therefore Launcher",
     icon: "/projects/therefore-launcher.svg",
