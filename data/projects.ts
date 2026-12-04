@@ -86,6 +86,23 @@ export const repositoryProjects: Project[] = [
 export const projects: Project[] = [
   ...repositoryProjects,
   {
+    slug: "dosebook",
+    name: "Dosebook",
+    description:
+      "A private dose tracker for iPhone, iPad and Mac. Plan protocols, mix vials, log doses and see what is on board. No account, no server, no analytics.",
+    links: [
+      { name: "Web", url: "https://dosebook.app" },
+      { name: "App Store", url: "https://apps.apple.com/app/id6828397548" },
+      { name: "GitHub", url: "https://github.com/Fybre/dosebook" },
+    ],
+    tags: ["mobile", "ios", "ipados", "macos", "swift", "swiftui", "health", "privacy"],
+    images: [
+      { src: "https://dosebook.app/assets/img/iphone-now.webp", alt: "Now screen" },
+      { src: "https://dosebook.app/assets/img/iphone-plan.webp", alt: "Plan screen" },
+      { src: "https://dosebook.app/assets/img/iphone-stock.webp", alt: "Stock screen" },
+    ],
+  },
+  {
     slug: "codesnap",
     name: "CodeSnap",
     description: "A barcode scanner app built with Expo.",
