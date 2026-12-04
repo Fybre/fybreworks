@@ -81,13 +81,10 @@ export const repositoryProjects: Project[] = [
       "A native C#/.NET Windows utility that suppresses the license-change notification shown after switching Therefore tenants. Scan for a compatible dialog call, patch with a backup, save a patched copy, or restore the original. Supports x86 and x64 client DLLs, requires administrator access, and runs without installing Python. Verified with Therefore v34 x86 and v36 x64; other versions require a compatible match.",
     tags: ["therefore", "windows", "desktop", "csharp", "dotnet", "administration"],
   },
-];
-
-export const projects: Project[] = [
-  ...repositoryProjects,
   {
     slug: "dosebook",
     name: "Dosebook",
+    icon: "https://dosebook.app/assets/img/icon-256.png",
     description:
       "A private dose tracker for iPhone, iPad and Mac. Plan protocols, mix vials, log doses and see what is on board. No account, no server, no analytics.",
     links: [
@@ -102,6 +99,10 @@ export const projects: Project[] = [
       { src: "https://dosebook.app/assets/img/iphone-stock.webp", alt: "Stock screen" },
     ],
   },
+];
+
+export const projects: Project[] = [
+  ...repositoryProjects,
   {
     slug: "codesnap",
     name: "CodeSnap",
